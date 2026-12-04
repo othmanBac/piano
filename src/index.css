@@ -1,0 +1,108 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html,
+  body {
+    font-family: var(--font-sans);
+    overscroll-behavior: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .piano-surface {
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+}
+
+/* Tactile ivory & ebony key surfaces */
+.key-white-surface {
+  background: linear-gradient(180deg, #e7e1d6 0%, #f9f6f0 12%, #ffffff 70%, #ede7dc 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.92),
+    inset 0 -6px 10px rgba(32, 26, 18, 0.14),
+    0 4px 10px rgba(0, 0, 0, 0.32);
+}
+
+.key-white-surface:hover {
+  background: linear-gradient(180deg, #efeae0 0%, #fcfaf5 15%, #ffffff 72%, #f3eee4 100%);
+}
+
+.key-white-pressed {
+  background: linear-gradient(180deg, #d6cebf 0%, #ece4d6 22%, #f4eee2 80%, #dcd2c0 100%);
+  box-shadow:
+    inset 0 3px 8px rgba(20, 16, 10, 0.28),
+    inset 0 -2px 5px rgba(229, 169, 60, 0.4),
+    0 1px 3px rgba(0, 0, 0, 0.45);
+  transform: translateY(3px) scaleY(0.992);
+}
+
+.key-black-surface {
+  background: linear-gradient(180deg, #2d3038 0%, #17181d 22%, #0c0d10 80%, #24262d 100%);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.24),
+    inset 0 -4px 6px rgba(0, 0, 0, 0.88),
+    0 5px 9px rgba(0, 0, 0, 0.68),
+    0 2px 3px rgba(0, 0, 0, 0.85);
+}
+
+.key-black-pressed {
+  background: linear-gradient(180deg, #1d1e23 0%, #101115 40%, #090a0c 85%, #302618 100%);
+  box-shadow:
+    inset 0 2px 4px rgba(0, 0, 0, 0.92),
+    inset 0 -2px 5px rgba(229, 169, 60, 0.5),
+    0 1px 3px rgba(0, 0, 0, 0.72);
+  transform: translateY(2px) scaleY(0.985);
+}
+
+/* Custom studio range sliders (dual-theme friendly) */
+input[type="range"].concert-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type="range"].concert-slider::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 9999px;
+  background: rgba(148, 138, 122, 0.35);
+}
+
+input[type="range"].concert-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 15px;
+  height: 15px;
+  border-radius: 9999px;
+  background: #d99422;
+  margin-top: -5.5px;
+  box-shadow: 0 0 0 2px rgba(15, 16, 20, 0.75), 0 2px 5px rgba(0, 0, 0, 0.35);
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+input[type="range"].concert-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+}
+
+input[type="range"].concert-slider::-moz-range-track {
+  height: 4px;
+  border-radius: 9999px;
+  background: rgba(148, 138, 122, 0.35);
+}
+
+input[type="range"].concert-slider::-moz-range-thumb {
+  width: 15px;
+  height: 15px;
+  border: none;
+  border-radius: 9999px;
+  background: #d99422;
+  box-shadow: 0 0 0 2px rgba(15, 16, 20, 0.75), 0 2px 5px rgba(0, 0, 0, 0.35);
+}
